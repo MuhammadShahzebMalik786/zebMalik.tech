@@ -209,8 +209,183 @@
     });
   }
 
+  function canvasToJpegBytes(canvas, quality) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          reject(new Error("Could not encode compressed image."));
+          return;
+        }
+        blob.arrayBuffer().then(function (buf) {
+          resolve(new Uint8Array(buf));
+        }, reject);
+      }, "image/jpeg", quality);
+    });
+  }
+
+  async function reencodeJpegBytes(bytes, maxDim, quality) {
+    var blob = new Blob([bytes], { type: "image/jpeg" });
+    var url = URL.createObjectURL(blob);
+    try {
+      var img = await new Promise(function (resolve, reject) {
+        var image = new Image();
+        image.onload = function () { resolve(image); };
+        image.onerror = function () { reject(new Error("JPEG decode failed")); };
+        image.src = url;
+      });
+      var width = img.naturalWidth || img.width;
+      var height = img.naturalHeight || img.height;
+      if (!width || !height) return null;
+      var scale = Math.min(1, maxDim / Math.max(width, height));
+      var targetW = Math.max(1, Math.round(width * scale));
+      var targetH = Math.max(1, Math.round(height * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, targetW, targetH);
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+      var outBytes = await canvasToJpegBytes(canvas, quality);
+      canvas.width = 0;
+      canvas.height = 0;
+      return { bytes: outBytes, width: targetW, height: targetH };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function compressEmbeddedJpegs(pdf, maxDim, quality) {
+    var PDFName = window.PDFLib.PDFName;
+    var PDFNumber = window.PDFLib.PDFNumber;
+    if (!PDFName || !PDFNumber || !pdf.context) return 0;
+    var subtypeKey = PDFName.of("Subtype");
+    var imageName = PDFName.of("Image");
+    var filterKey = PDFName.of("Filter");
+    var dctName = PDFName.of("DCTDecode");
+    var csKey = PDFName.of("ColorSpace");
+    var rgbName = PDFName.of("DeviceRGB");
+    var grayName = PDFName.of("DeviceGray");
+    var smaskKey = PDFName.of("SMask");
+    var maskKey = PDFName.of("Mask");
+    var count = 0;
+
+    var entries = pdf.context.enumerateIndirectObjects();
+    for (var i = 0; i < entries.length; i++) {
+      var obj = entries[i][1];
+      if (!obj || !obj.dict || !obj.contents) continue;
+      if (obj.dict.get(subtypeKey) !== imageName) continue;
+      if (obj.dict.get(filterKey) !== dctName) continue;
+      if (obj.dict.get(smaskKey) || obj.dict.get(maskKey)) continue;
+      var cs = obj.dict.get(csKey);
+      if (cs !== rgbName && cs !== grayName) continue;
+
+      try {
+        var origBytes = obj.contents;
+        var encoded = await reencodeJpegBytes(origBytes, maxDim, quality);
+        if (encoded && encoded.bytes.length < origBytes.length) {
+          obj.contents = encoded.bytes;
+          obj.dict.set(PDFName.of("Width"), PDFNumber.of(encoded.width));
+          obj.dict.set(PDFName.of("Height"), PDFNumber.of(encoded.height));
+          obj.dict.set(PDFName.of("Length"), PDFNumber.of(encoded.bytes.length));
+          obj.dict.set(PDFName.of("BitsPerComponent"), PDFNumber.of(8));
+          obj.dict.set(csKey, rgbName);
+          obj.dict.delete(PDFName.of("DecodeParms"));
+          count += 1;
+        }
+      } catch (e) {
+        /* Skip any exotic or CMYK-tagged JPEG stream safely. */
+      }
+    }
+    return count;
+  }
+
+  async function isImageDominantPdf(pdfJsDoc) {
+    var pagesToCheck = Math.min(pdfJsDoc.numPages, 5);
+    var totalChars = 0;
+    for (var p = 1; p <= pagesToCheck; p++) {
+      var page = await pdfJsDoc.getPage(p);
+      var textContent = await page.getTextContent();
+      for (var j = 0; j < textContent.items.length; j++) {
+        var str = textContent.items[j].str;
+        if (str) totalChars += str.trim().length;
+      }
+    }
+    return (totalChars / pagesToCheck) < 40;
+  }
+
+  async function compressPdfViaRasterization(pdfJsDoc, PDFDocument, dpi, quality) {
+    var outPdf = await PDFDocument.create();
+    var numPages = pdfJsDoc.numPages;
+    var targetScale = dpi / 72;
+    var maxPixelDim = 2200;
+
+    for (var pageNum = 1; pageNum <= numPages; pageNum++) {
+      setStatus("Compressing page " + pageNum + " of " + numPages + "…");
+      var page = await pdfJsDoc.getPage(pageNum);
+      var baseViewport = page.getViewport({ scale: 1 });
+      var longestSide = Math.max(baseViewport.width * targetScale, baseViewport.height * targetScale);
+      var renderScale = longestSide > maxPixelDim
+        ? targetScale * (maxPixelDim / longestSide)
+        : targetScale;
+      var viewport = page.getViewport({ scale: renderScale });
+
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(viewport.width));
+      canvas.height = Math.max(1, Math.round(viewport.height));
+      var ctx = canvas.getContext("2d", { alpha: false });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+      var jpgBytes = await canvasToJpegBytes(canvas, quality);
+      canvas.width = 0;
+      canvas.height = 0;
+
+      var embedded = await outPdf.embedJpg(jpgBytes);
+      var outPage = outPdf.addPage([baseViewport.width, baseViewport.height]);
+      outPage.drawImage(embedded, {
+        x: 0,
+        y: 0,
+        width: baseViewport.width,
+        height: baseViewport.height
+      });
+    }
+
+    return await outPdf.save({
+      useObjectStreams: true,
+      addDefaultPage: false,
+      updateFieldAppearances: false
+    });
+  }
+
   function setupCompressPdf() {
     var files = [];
+    var modeSelect = document.getElementById("compress-mode");
+    var qualityInput = document.getElementById("compress-quality");
+    var qualityValue = document.getElementById("compress-quality-value");
+
+    function syncQualityControl() {
+      if (!qualityInput || !qualityValue) return;
+      qualityValue.textContent = qualityInput.value + "%";
+      if (modeSelect) {
+        qualityInput.disabled = modeSelect.value === "lossless";
+      }
+    }
+
+    if (modeSelect && qualityInput) {
+      modeSelect.addEventListener("change", function () {
+        if (modeSelect.value === "maximum") {
+          qualityInput.value = "60";
+        } else if (modeSelect.value === "standard") {
+          qualityInput.value = "75";
+        }
+        syncQualityControl();
+      });
+      qualityInput.addEventListener("input", syncQualityControl);
+      syncQualityControl();
+    }
+
     setupFileInput("pdf-file-input", "selected-files", "process-button", false, function (selected) {
       files = selected.slice(0, 1);
       setStatus(files.length ? "PDF ready to optimize locally." : "Choose one PDF file.", !files.length);
@@ -220,18 +395,73 @@
     button.addEventListener("click", async function () {
       if (!files.length) return;
       button.disabled = true;
-      setStatus("Optimizing the PDF in the browser…");
+      setStatus("Analyzing and compressing the PDF in the browser…");
       try {
         var PDFDocument = requirePdfLib();
+        var originalBuffer = await files[0].arrayBuffer();
         var originalSize = files[0].size;
-        var pdf = await PDFDocument.load(await files[0].arrayBuffer());
-        var bytes = await pdf.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
-        var blob = new Blob([bytes], { type: "application/pdf" });
-        var change = blob.size < originalSize ? formatBytes(originalSize - blob.size) + " smaller" : "saved with optimized object streams";
-        showResult({ blob: blob, filename: files[0].name.replace(/\.pdf$/i, "") + "-optimized.pdf", note: formatBytes(originalSize) + " → " + formatBytes(blob.size) + " · " + change });
-        setStatus("Done. The optimized PDF was created locally.");
+        var mode = modeSelect ? modeSelect.value : "standard";
+        var quality = qualityInput ? Math.min(0.95, Math.max(0.35, Number(qualityInput.value) / 100)) : 0.75;
+        var saveOpts = { useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false };
+
+        var pdf = await PDFDocument.load(originalBuffer);
+        var losslessBytes = await pdf.save(saveOpts);
+        var bestBytes = losslessBytes;
+        var methodNote = "object streams optimized";
+
+        if (mode !== "lossless") {
+          var dpi = mode === "maximum" ? 96 : 150;
+          var maxDim = mode === "maximum" ? 1200 : 1800;
+
+          if (window.pdfjsLib) {
+            var pdfJsDoc = await window.pdfjsLib.getDocument({ data: originalBuffer.slice(0) }).promise;
+            var imageHeavy = mode === "maximum" || await isImageDominantPdf(pdfJsDoc);
+
+            if (imageHeavy) {
+              var rasterBytes = await compressPdfViaRasterization(pdfJsDoc, PDFDocument, dpi, quality);
+              if (rasterBytes.length < bestBytes.length) {
+                bestBytes = rasterBytes;
+                methodNote = mode === "maximum" ? "96 DPI JPEG compression" : "150 DPI image compression";
+              }
+            } else {
+              var reencodedCount = await compressEmbeddedJpegs(pdf, maxDim, quality);
+              if (reencodedCount > 0) {
+                var inlineBytes = await pdf.save(saveOpts);
+                if (inlineBytes.length < bestBytes.length) {
+                  bestBytes = inlineBytes;
+                  methodNote = reencodedCount + " embedded image" + (reencodedCount === 1 ? "" : "s") + " compressed";
+                }
+              }
+            }
+          } else {
+            var fallbackCount = await compressEmbeddedJpegs(pdf, maxDim, quality);
+            if (fallbackCount > 0) {
+              var fallbackBytes = await pdf.save(saveOpts);
+              if (fallbackBytes.length < bestBytes.length) {
+                bestBytes = fallbackBytes;
+                methodNote = fallbackCount + " embedded image" + (fallbackCount === 1 ? "" : "s") + " compressed";
+              }
+            }
+          }
+        }
+
+        var blob = new Blob([bestBytes], { type: "application/pdf" });
+        var change;
+        if (blob.size < originalSize) {
+          var pct = Math.max(1, Math.round(((originalSize - blob.size) / originalSize) * 100));
+          change = formatBytes(originalSize - blob.size) + " smaller (" + pct + "% saved · " + methodNote + ")";
+        } else {
+          change = "already optimized (" + methodNote + ")";
+        }
+
+        showResult({
+          blob: blob,
+          filename: files[0].name.replace(/\.pdf$/i, "") + "-compressed.pdf",
+          note: formatBytes(originalSize) + " → " + formatBytes(blob.size) + " · " + change
+        });
+        setStatus("Done. Your compressed PDF was created locally.");
       } catch (error) {
-        setStatus(error.message || "The PDF could not be optimized.", true);
+        setStatus(error.message || "The PDF could not be compressed.", true);
       } finally {
         button.disabled = false;
       }

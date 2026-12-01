@@ -59,15 +59,32 @@
     </div>
   </div>
 </header>
-<div class="pagehead"><div class="wrap"><span class="label">Tools / Compress PDF</span><h1>Reduce PDF overhead without an upload.</h1><p class="lead">Re-save a PDF with browser-side object streams and download the optimized copy. Your document stays on your device.</p></div></div>
+<div class="pagehead"><div class="wrap"><span class="label">Tools / Compress PDF</span><h1>Compress PDFs &amp; scanned images locally.</h1><p class="lead">Shrink image-heavy, scanned, and bloated PDFs directly in your browser. Your document never leaves your device.</p></div></div>
 <section><div class="wrap tool-layout"><div class="tool-card">
-  <h2>Optimize a PDF</h2><p>Best for PDFs with unused structure or avoidable file overhead.</p>
+  <h2>Optimize a PDF</h2><p>Compresses embedded images and scanned pages, or optimizes PDF object streams.</p>
   <label class="tool-dropzone" for="pdf-file-input"><strong>Drop a PDF here</strong><span>or click to choose one PDF file</span><small>Local processing · no upload</small><input id="pdf-file-input" type="file" accept="application/pdf"></label>
   <ul id="selected-files" class="file-list"></ul>
+  <div class="tool-options">
+    <div class="field">
+      <label for="compress-mode">Compression level</label>
+      <select id="compress-mode">
+        <option value="standard" selected>Standard (150 DPI · Balanced)</option>
+        <option value="maximum">Maximum (96 DPI · Smallest size)</option>
+        <option value="lossless">Lossless (Structure only · Keep text)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="compress-quality">Image quality</label>
+      <div class="tool-range">
+        <input id="compress-quality" type="range" min="35" max="95" value="75">
+        <output id="compress-quality-value">75%</output>
+      </div>
+    </div>
+  </div>
   <p id="tool-status" class="tool-status">Choose a PDF to begin.</p>
   <button id="process-button" class="btn" type="button" disabled>Optimize PDF</button>
   <div id="tool-output" class="tool-output"></div>
-</div><aside><span class="label">Good to know</span><h2>Check the result.</h2><p class="lead">PDF size depends on its images and fonts. This browser-only optimizer may not shrink every PDF, so the before and after sizes are shown.</p><ul class="tool-list"><li>Before and after size shown</li><li>No quality setting or watermark</li><li>Original file is never changed</li></ul></aside></div></section>
+</div><aside><span class="label">Good to know</span><h2>Check the result.</h2><p class="lead">Scanned or image-based PDFs shrink dramatically with Standard or Maximum compression. Use Lossless if you only want to strip structural overhead while keeping every text layer selectable.</p><ul class="tool-list"><li>Before and after size shown</li><li>Compresses image &amp; scanned PDFs</li><li>Original file is never changed</li></ul></aside></div></section>
 <section class="bg-soft rule-top"><div class="wrap narrow"><span class="label">Related tools</span><p><a class="arrow-link" href="/merge-pdf">Merge PDFs</a> &nbsp; <a class="arrow-link" href="/split-pdf">Split a PDF</a> &nbsp; <a class="arrow-link" href="/tools">All tools</a></p></div></section>
 
 
@@ -335,7 +352,9 @@
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="advanced-tools.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}</script>
+<script src="advanced-tools.js?v=2"></script>
 <script src="cmd-palette.js?v=2"></script>
 </body>
 </html>
