@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="theme.js?v=2"></script>
 <!-- SEO-META -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://zebmalik.tech/author-dashboard">
@@ -173,7 +173,7 @@
           </div>
           <div>
             <a id="btn-view-public-profile" href="/author" target="_blank" class="btn btn-out" style="padding:8px 16px;font-size:14px">
-              🌐 View Your Live Profile &rarr;
+              <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> View Your Live Profile &rarr;
             </a>
           </div>
         </div>
@@ -196,7 +196,7 @@
             <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Avatar Image URL (or upload below)</label>
             <div style="display:flex;gap:10px">
               <input type="url" id="prof-avatar" class="input" style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:4px" placeholder="https://example.com/avatar.jpg" />
-              <button type="button" id="btn-upload-avatar" class="btn btn-out" style="padding:10px 16px;font-size:13px;white-space:nowrap">📁 Upload Image</button>
+              <button type="button" id="btn-upload-avatar" class="btn btn-out" style="padding:10px 16px;font-size:13px;white-space:nowrap"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Upload Image</button>
               <input type="file" id="avatar-file-input" accept="image/*" style="display:none" />
             </div>
           </div>
@@ -227,12 +227,12 @@
       <div id="admin-panel" style="display:none;margin-top:3.5rem;padding-top:2.5rem;border-top:2px dashed var(--line)">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
           <div>
-            <span class="label" style="color:var(--accent)">🛡️ Admin Portal</span>
+            <span class="label" style="color:var(--accent)"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Admin Portal</span>
             <h2 style="margin-top:0.25rem">Community Moderation &amp; Payouts</h2>
             <p class="muted" style="margin:0">Approve pending submissions from authors and process revenue withdrawals.</p>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <button type="button" id="btn-refresh-admin" class="btn btn-out" style="padding:6px 14px;font-size:0.85rem">🔄 Refresh Queue</button>
+            <button type="button" id="btn-refresh-admin" class="btn btn-out" style="padding:6px 14px;font-size:0.85rem"><svg class="ui-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Refresh Queue</button>
           </div>
         </div>
 
@@ -321,47 +321,16 @@
     </div>
     <div class="ftools">
       <div class="ftools-head">
-        <h4>Free Browser Tools</h4>
-        <a href="/tools">Browse all 22 tools &rarr;</a>
+        <h4>Top Browser Tools</h4>
+        <a href="/tools">View more tools &rarr;</a>
       </div>
-      <div class="ftools-grid">
-        <div class="ftools-group image-group">
-          <h5>Image Tools</h5>
-          <div class="ftools-subgrid">
-            <div>
-              <a href="/image-compressor">Image compressor</a>
-              <a href="/image-resizer">Image resizer</a>
-              <a href="/image-converter">Image converter</a>
-              <a href="/image-to-pdf">Image to PDF</a>
-              <a href="/pdf-to-image">PDF to image</a>
-            </div>
-            <div>
-              <a href="/image-metadata-remover">Metadata remover</a>
-              <a href="/image-cropper">Image cropper</a>
-              <a href="/image-rotator">Rotate images</a>
-              <a href="/image-watermark">Image watermark</a>
-              <a href="/meme-generator">Meme generator</a>
-            </div>
-          </div>
-        </div>
-        <div class="ftools-group">
-          <h5>PDF Tools</h5>
-          <a href="/merge-pdf">Merge PDF</a>
-          <a href="/split-pdf">Split PDF</a>
-          <a href="/compress-pdf">Compress PDF</a>
-          <a href="/extract-text-from-pdf">PDF to text &amp; OCR</a>
-          <a href="/pdf-organizer">Organize PDF pages</a>
-          <a href="/watermark-pdf">Watermark PDF</a>
-          <a href="/pdf-page-numbers">Add page numbers</a>
-          <a href="/rotate-pdf">Rotate PDF</a>
-        </div>
-        <div class="ftools-group">
-          <h5>Developer &amp; Utilities</h5>
-          <a href="/qr-code-generator">QR code generator</a>
-          <a href="/json-formatter">JSON formatter</a>
-          <a href="/word-counter">Word counter</a>
-          <a href="/password-generator">Password generator</a>
-        </div>
+      <div class="ftools-compact">
+        <a class="ftools-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="ftools-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="ftools-pill" href="/image-compressor">Image Compressor</a>
+        <a class="ftools-pill" href="/extract-text-from-pdf">PDF to Text &amp; OCR</a>
+        <a class="ftools-pill" href="/json-formatter">JSON Formatter</a>
+        <a class="ftools-pill ftools-pill-more" href="/tools">View all 22 tools &rarr;</a>
       </div>
     </div>
     <div class="fbot">
@@ -435,7 +404,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (total >= 600 && !isTaxVerified) {
       var complianceBox = document.createElement('div');
       complianceBox.style.cssText = 'background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.3);padding:1rem 1.25rem;border-radius:8px;margin-bottom:2rem;color:var(--ink);font-size:0.95rem;line-height:1.5';
-      complianceBox.innerHTML = '<strong>⚠️ $600 Annual Compliance Notice:</strong> Congratulations on crossing $600 in earnings! Under freelance reporting regulations, please submit a standard freelancer tax declaration (W-8BEN for international writers or local invoice) to <a href="mailto:hello@zebmalik.tech" style="color:#eab308;text-decoration:underline">hello@zebmalik.tech</a> for uninterrupted disbursements.';
+      complianceBox.innerHTML = '<strong><svg class="ui-icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> $600 Annual Compliance Notice:</strong> Congratulations on crossing $600 in earnings! Under freelance reporting regulations, please submit a standard freelancer tax declaration (W-8BEN for international writers or local invoice) to <a href="mailto:hello@zebmalik.tech" style="color:#eab308;text-decoration:underline">hello@zebmalik.tech</a> for uninterrupted disbursements.';
       var cardsEl = document.querySelector('.cards');
       if (cardsEl) cardsEl.parentNode.insertBefore(complianceBox, cardsEl);
     }
@@ -551,8 +520,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         } else if (p.status === 'rejected') {
           statusBadge = '<span class="chip" style="background:#fee2e2;color:#b91c1c;font-weight:600;font-size:0.75rem">REVISIONS REQUESTED</span>';
           extraAction = '<div style="margin-top:8px;padding:10px 14px;background:var(--paper-2);border-left:3px solid #ef4444;border-radius:4px;font-size:12px">' +
-            '<strong>💡 Editorial Feedback:</strong> ' + (p.rejection_reason || 'Please refine structure/subheadings and resubmit.') +
-            '<div style="margin-top:6px"><a href="write.html?edit=' + p.id + '" class="btn" style="padding:4px 12px;font-size:11px">✏️ Edit &amp; Resubmit Article</a></div>' +
+            '<strong><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Editorial Feedback:</strong> ' + (p.rejection_reason || 'Please refine structure/subheadings and resubmit.') +
+            '<div style="margin-top:6px"><a href="write.html?edit=' + p.id + '" class="btn" style="padding:4px 12px;font-size:11px"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Edit &amp; Resubmit Article</a></div>' +
             '</div>';
         } else {
           statusBadge = '<span class="chip" style="font-size:0.75rem">DRAFT</span>';
@@ -594,14 +563,14 @@ document.addEventListener('DOMContentLoaded', async function () {
               var authorEmail = (post.profiles && post.profiles.email) ? post.profiles.email : '';
               var dateStr = new Date(post.created_at).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'});
               var emailBtn = authorEmail
-                ? '<a href="mailto:' + encodeURIComponent(authorEmail) + '?subject=' + encodeURIComponent('Regarding your article on zebMalik.tech: ' + post.title) + '" class="btn btn-out" style="padding:4px 8px;font-size:12px;margin-right:6px" title="Email Author">✉️ Email</a>'
+                ? '<a href="mailto:' + encodeURIComponent(authorEmail) + '?subject=' + encodeURIComponent('Regarding your article on zebMalik.tech: ' + post.title) + '" class="btn btn-out" style="padding:4px 8px;font-size:12px;margin-right:6px" title="Email Author"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Email</a>'
                 : '';
 
               tr.innerHTML = '<td><strong>' + post.title + '</strong><br><small style="color:var(--muted)">slug: ' + post.slug + '</small></td>' +
                 '<td>' + authorName + (authorEmail ? '<br><small style="color:var(--muted)">' + authorEmail + '</small>' : '') + '</td>' +
                 '<td>' + dateStr + '</td>' +
                 '<td style="text-align:right;white-space:nowrap">' +
-                  '<a href="post?slug=' + encodeURIComponent(post.slug) + '" target="_blank" class="btn btn-out" style="padding:4px 8px;font-size:12px;margin-right:6px">👁️ Preview</a>' +
+                  '<a href="post?slug=' + encodeURIComponent(post.slug) + '" target="_blank" class="btn btn-out" style="padding:4px 8px;font-size:12px;margin-right:6px"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview</a>' +
                   emailBtn +
                   '<button type="button" class="btn" style="padding:4px 10px;font-size:12px;background:var(--accent);border-color:var(--accent);margin-right:6px" data-approve="' + post.id + '">✓ Approve</button>' +
                   '<button type="button" class="btn btn-out" style="padding:4px 8px;font-size:12px;color:#ef4444;border-color:#ef4444" data-reject="' + post.id + '">✕ Reject</button>' +
@@ -718,6 +687,6 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 });
 </script>
-<script src="cmd-palette.js?v=2"></script>
+<script src="cmd-palette.js?v=3"></script>
 </body>
 </html>

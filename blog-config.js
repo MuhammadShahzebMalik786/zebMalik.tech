@@ -203,12 +203,12 @@
 
   // --- Category Taxonomy & Hierarchical Organization ---
   var CATEGORIES = [
-    { id: 'all', label: 'All Articles', icon: '📚' },
-    { id: 'data-engineering', label: 'Data Engineering & Pipelines', icon: '🌐' },
-    { id: 'ai-agents', label: 'AI Systems & Agents', icon: '🤖' },
-    { id: 'backend-db', label: 'Backend & Databases', icon: '⚡' },
-    { id: 'devops-systems', label: 'DevOps & Systems', icon: '🛡️' },
-    { id: 'research', label: 'Open Research & Insights', icon: '🔬' }
+    { id: 'all', label: 'All Articles', icon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+    { id: 'data-engineering', label: 'Data Engineering & Pipelines', icon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>' },
+    { id: 'ai-agents', label: 'AI Systems & Agents', icon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>' },
+    { id: 'backend-db', label: 'Backend & Databases', icon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+    { id: 'devops-systems', label: 'DevOps & Systems', icon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+    { id: 'research', label: 'Open Research & Insights', icon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' }
   ];
 
   function inferCategory(post) {

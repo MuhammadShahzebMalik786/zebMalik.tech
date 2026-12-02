@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="theme.js?v=2"></script>
 <!-- Quill Rich Text Editor (Blogger / Medium style) -->
 <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
 <style>
@@ -513,7 +513,7 @@
   <!-- Dynamic Rejection Feedback Banner (Shows when editing a rejected article) -->
   <div id="editorial-feedback-box" style="display:none;background:#fff8e6;border:1px solid #ffe082;border-radius:8px;padding:1.25rem 1.5rem;margin-bottom:1.75rem;box-shadow:0 4px 14px rgba(255,152,0,0.1)">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-      <span style="font-size:20px">💡</span>
+      <span style="font-size:20px"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
       <strong style="color:#795548;font-size:1.05rem">Editorial Feedback from Review Team</strong>
       <span class="chip" style="background:#ff9800;color:#fff;font-weight:700;font-size:11px;text-transform:uppercase;padding:2px 8px;border-radius:4px">Revisions Requested</span>
     </div>
@@ -550,11 +550,11 @@
       <div class="frm-group">
         <label for="post-category">Primary Category <span style="color:var(--accent)">*</span></label>
         <select id="post-category" class="frm-input" style="background:var(--paper);color:var(--ink);cursor:pointer">
-          <option value="Data Engineering & Pipelines">🌐 Data Engineering &amp; Pipelines</option>
-          <option value="AI Systems & Agents">🤖 AI Systems &amp; Agents</option>
-          <option value="Backend & Databases">⚡ Backend &amp; Databases</option>
-          <option value="DevOps & Systems">🛡️ DevOps &amp; Systems</option>
-          <option value="Open Research & Insights">🔬 Open Research &amp; Insights</option>
+          <option value="Data Engineering & Pipelines"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Data Engineering &amp; Pipelines</option>
+          <option value="AI Systems & Agents"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg> AI Systems &amp; Agents</option>
+          <option value="Backend & Databases"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Backend &amp; Databases</option>
+          <option value="DevOps & Systems"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> DevOps &amp; Systems</option>
+          <option value="Open Research & Insights"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/></svg> Open Research &amp; Insights</option>
         </select>
       </div>
       <div class="frm-group">
@@ -570,7 +570,7 @@
     <div class="frm-group" style="margin-top:1.25rem">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.5rem">
         <label for="post-cover" style="margin:0">Main Cover Photo (Auto-compressed to WebP)</label>
-        <button type="button" id="btn-trigger-cover" class="btn btn-out" style="padding:6px 14px;font-size:0.85rem">📁 Upload from Device</button>
+        <button type="button" id="btn-trigger-cover" class="btn btn-out" style="padding:6px 14px;font-size:0.85rem"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Upload from Device</button>
         <input type="file" id="cover-file-input" accept="image/*" style="display:none" />
       </div>
       <input type="url" id="post-cover" class="frm-input" placeholder="Click Upload above or paste an image URL..." />
@@ -580,7 +580,7 @@
     <div class="frm-group" style="margin-top:1.25rem">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.5rem">
         <label for="post-excerpt" style="margin:0">Short Preview Summary (1-2 sentences)</label>
-        <button type="button" id="btn-auto-excerpt" class="btn btn-out" style="padding:4px 12px;font-size:0.8rem">⚡ Auto-Generate from Content</button>
+        <button type="button" id="btn-auto-excerpt" class="btn btn-out" style="padding:4px 12px;font-size:0.8rem"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auto-Generate from Content</button>
       </div>
       <input type="text" id="post-excerpt" class="frm-input" placeholder="Brief hook that appears in Google search results and Twitter cards." />
     </div>
@@ -721,47 +721,16 @@
     </div>
     <div class="ftools">
       <div class="ftools-head">
-        <h4>Free Browser Tools</h4>
-        <a href="/tools">Browse all 22 tools &rarr;</a>
+        <h4>Top Browser Tools</h4>
+        <a href="/tools">View more tools &rarr;</a>
       </div>
-      <div class="ftools-grid">
-        <div class="ftools-group image-group">
-          <h5>Image Tools</h5>
-          <div class="ftools-subgrid">
-            <div>
-              <a href="/image-compressor">Image compressor</a>
-              <a href="/image-resizer">Image resizer</a>
-              <a href="/image-converter">Image converter</a>
-              <a href="/image-to-pdf">Image to PDF</a>
-              <a href="/pdf-to-image">PDF to image</a>
-            </div>
-            <div>
-              <a href="/image-metadata-remover">Metadata remover</a>
-              <a href="/image-cropper">Image cropper</a>
-              <a href="/image-rotator">Rotate images</a>
-              <a href="/image-watermark">Image watermark</a>
-              <a href="/meme-generator">Meme generator</a>
-            </div>
-          </div>
-        </div>
-        <div class="ftools-group">
-          <h5>PDF Tools</h5>
-          <a href="/merge-pdf">Merge PDF</a>
-          <a href="/split-pdf">Split PDF</a>
-          <a href="/compress-pdf">Compress PDF</a>
-          <a href="/extract-text-from-pdf">PDF to text &amp; OCR</a>
-          <a href="/pdf-organizer">Organize PDF pages</a>
-          <a href="/watermark-pdf">Watermark PDF</a>
-          <a href="/pdf-page-numbers">Add page numbers</a>
-          <a href="/rotate-pdf">Rotate PDF</a>
-        </div>
-        <div class="ftools-group">
-          <h5>Developer &amp; Utilities</h5>
-          <a href="/qr-code-generator">QR code generator</a>
-          <a href="/json-formatter">JSON formatter</a>
-          <a href="/word-counter">Word counter</a>
-          <a href="/password-generator">Password generator</a>
-        </div>
+      <div class="ftools-compact">
+        <a class="ftools-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="ftools-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="ftools-pill" href="/image-compressor">Image Compressor</a>
+        <a class="ftools-pill" href="/extract-text-from-pdf">PDF to Text &amp; OCR</a>
+        <a class="ftools-pill" href="/json-formatter">JSON Formatter</a>
+        <a class="ftools-pill ftools-pill-more" href="/tools">View all 22 tools &rarr;</a>
       </div>
     </div>
     <div class="fbot">
@@ -817,7 +786,7 @@
     <button type="button" class="ctx-format-btn" data-fmt="italic" title="Italic (Ctrl+I)"><i>I</i></button>
     <button type="button" class="ctx-format-btn" data-fmt="underline" title="Underline (Ctrl+U)"><u>U</u></button>
     <button type="button" class="ctx-format-btn" data-fmt="strike" title="Strikethrough"><s>S</s></button>
-    <button type="button" class="ctx-format-btn" data-fmt="link" title="Insert Link (Ctrl+K)">🔗</button>
+    <button type="button" class="ctx-format-btn" data-fmt="link" title="Insert Link (Ctrl+K)"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
     <button type="button" class="ctx-format-btn" data-fmt="clean" title="Clear Formatting">⌫</button>
   </div>
 
@@ -869,7 +838,7 @@
   <button type="button" class="pill-btn" data-fmt="bold" data-keep="true" title="Bold"><b>B</b></button>
   <button type="button" class="pill-btn" data-fmt="italic" data-keep="true" title="Italic"><i>I</i></button>
   <button type="button" class="pill-btn" data-fmt="underline" data-keep="true" title="Underline"><u>U</u></button>
-  <button type="button" class="pill-btn" data-fmt="link" title="Link">🔗</button>
+  <button type="button" class="pill-btn" data-fmt="link" title="Link"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
   <button type="button" class="pill-btn" data-fmt="header" data-val="2" title="Heading 2">H2</button>
   <button type="button" class="pill-btn" data-fmt="header" data-val="3" title="Heading 3">H3</button>
   <button type="button" class="pill-btn" data-fmt="blockquote" title="Quote">❝</button>
@@ -1708,6 +1677,6 @@ document.addEventListener('DOMContentLoaded', async function () {
   document.getElementById('btn-save-draft').addEventListener('click', function () { handlePublish('draft'); });
 });
 </script>
-<script src="cmd-palette.js?v=2"></script>
+<script src="cmd-palette.js?v=3"></script>
 </body>
 </html>

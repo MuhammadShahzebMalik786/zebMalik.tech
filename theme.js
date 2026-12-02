@@ -41,10 +41,34 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupToggles);
-  } else {
+  function setupScrollReveal() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var targets = document.querySelectorAll('.cards .item, .workrow, .numbered .row, .steps .s, .team-card, .contact-form-card, .direct-channel, .sla-banner');
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+    targets.forEach(function (el, idx) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min((idx % 4) * 65, 220) + 'ms';
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  function initAll() {
     setupToggles();
+    setupScrollReveal();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 
   if (window.matchMedia) {

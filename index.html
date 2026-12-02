@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="theme.js?v=2"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -264,6 +264,11 @@
         <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
           <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Firestore</span><span class="chip">E2E Chat</span>
         </div>
+        <div class="sys-design-box" style="margin:0 0 16px;padding:12px 14px">
+          <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design</div>
+          <div class="arch-flow" style="margin-bottom:8px"><span class="arch-node">Flutter App</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Firebase Auth + RBAC</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Firestore Encrypted Store</span></div>
+          <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-step verified biodata &amp; compatibility scoring engine</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Timed photo unblur permissions &amp; Wali/guardian chaperone mode</span></li></ul>
+        </div>
         <a class="arrow-link" href="/work">View app case study</a>
       </div>
 
@@ -276,6 +281,11 @@
         <p style="margin-bottom:14px">Triple-app ecosystem with customer ordering, merchant kitchen tablet terminal, and live courier dispatch with sub-second turn-by-turn GPS tracking.</p>
         <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
           <span class="chip">Flutter</span><span class="chip">Google Maps</span><span class="chip">WebSockets</span><span class="chip">Node.js</span>
+        </div>
+        <div class="sys-design-box" style="margin:0 0 16px;padding:12px 14px">
+          <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design</div>
+          <div class="arch-flow" style="margin-bottom:8px"><span class="arch-node">Customer / Rider / Kitchen Apps</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Node.js + Socket.IO</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">MongoDB + Geospatial Index</span></div>
+          <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Sub-second order dispatch &amp; smart kitchen ticket routing</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>60fps live Google Maps GPS courier telemetry via WebSockets</span></li></ul>
         </div>
         <a class="arrow-link" href="/work">View app case study</a>
       </div>
@@ -290,6 +300,11 @@
         <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
           <span class="chip">Flutter</span><span class="chip">FastAPI</span><span class="chip">WebRTC</span><span class="chip">PostgreSQL</span>
         </div>
+        <div class="sys-design-box" style="margin:0 0 16px;padding:12px 14px">
+          <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design</div>
+          <div class="arch-flow" style="margin-bottom:8px"><span class="arch-node">Flutter Patient/Doctor Apps</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">FastAPI Async Core</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">WebRTC Media + PostgreSQL</span></div>
+          <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Real-time specialist slot locking to prevent double bookings</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>HD WebRTC audio/video rooms with digital prescription PDFs</span></li></ul>
+        </div>
         <a class="arrow-link" href="/work">View app case study</a>
       </div>
 
@@ -302,6 +317,11 @@
         <p style="margin-bottom:14px">Financial-grade mobile wallet application supporting instant peer-to-peer transfers, multi-currency accounts, biometric authorization, and automated savings vaults.</p>
         <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
           <span class="chip">Flutter</span><span class="chip">NestJS</span><span class="chip">Biometrics</span><span class="chip">PostgreSQL</span>
+        </div>
+        <div class="sys-design-box" style="margin:0 0 16px;padding:12px 14px">
+          <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design</div>
+          <div class="arch-flow" style="margin-bottom:8px"><span class="arch-node">Flutter Biometric Enclave</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">NestJS Ledger API</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">PostgreSQL ACID Vault</span></div>
+          <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Idempotent P2P transfers &amp; multi-currency atomic ledger</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Hardware Face ID / Fingerprint signing &amp; instant card freeze</span></li></ul>
         </div>
         <a class="arrow-link" href="/work">View app case study</a>
       </div>
@@ -316,6 +336,11 @@
         <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
           <span class="chip">Flutter</span><span class="chip">HealthKit</span><span class="chip">SQLite</span><span class="chip">FL Chart</span>
         </div>
+        <div class="sys-design-box" style="margin:0 0 16px;padding:12px 14px">
+          <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design</div>
+          <div class="arch-flow" style="margin-bottom:8px"><span class="arch-node">Flutter Offline-First UI</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Local SQLite + HealthKit/Fit</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">FastAPI AI Planner</span></div>
+          <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>100% offline workout &amp; barcode macro logging with background sync</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Adaptive progressive overload routines generated from past sets</span></li></ul>
+        </div>
         <a class="arrow-link" href="/work">View app case study</a>
       </div>
 
@@ -328,6 +353,11 @@
         <p style="margin-bottom:14px">Editorial mobile shopping app featuring interactive 'Shop the Look' visual lookbooks, sub-100ms instant product search, AI size advisor, and accelerated 1-click checkout.</p>
         <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
           <span class="chip">Flutter</span><span class="chip">GraphQL</span><span class="chip">Algolia</span><span class="chip">Stripe</span>
+        </div>
+        <div class="sys-design-box" style="margin:0 0 16px;padding:12px 14px">
+          <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design</div>
+          <div class="arch-flow" style="margin-bottom:8px"><span class="arch-node">Flutter Editorial UI</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Shopify Storefront GraphQL</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Algolia Instant Search</span></div>
+          <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Sub-100ms typo-tolerant catalog search &amp; interactive lookbooks</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>AI size recommendations &amp; stock-drop push notifications</span></li></ul>
         </div>
         <a class="arrow-link" href="/work">View app case study</a>
       </div>
@@ -359,41 +389,60 @@
 <section class="rule-top">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">The team</span>
-      <h2>You are hiring named specialists, not an inbox.</h2>
-      <p class="lead">A small team by choice. The people below are the people who do the work — direct communication and verifiable standards before you commit a budget.</p>
+      <span class="label">Leadership</span>
+      <h2>Founded and led by hands-on engineers.</h2>
+      <p class="lead">You work directly with the founders who architect and review every system. Click either profile to view full engineering credentials, or visit About to meet the full team.</p>
     </div>
 
-    <div class="cards">
-      <div class="item">
-        <span class="label" style="margin-bottom:14px">Backend &amp; AI engineering</span>
-        <h3><a class="team-profile-link" href="/Muhammad%20Shahzeb%20Malik/">Muhammad Shahzeb Malik</a></h3>
-        <p style="margin-bottom:16px">Backend services, agent architectures and data extraction. Production work across CRM, KYC and fintech systems — authentication, tenant isolation and API security. BS in Artificial Intelligence.</p>
-        <div class="meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">NestJS</span><span class="chip">LangGraph</span><span class="chip">Docker</span>
+    <div class="team-grid cols-2">
+      <a class="team-card" href="/team?member=shahzeb">
+        <div class="team-card-photo">
+          <img src="/assets/team-shahzeb.webp" alt="Muhammad Shahzeb Malik — Founder &amp; CEO" loading="lazy" width="640" height="440">
+          <span class="team-card-badge">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Founder &amp; CEO
+          </span>
         </div>
-        <a class="arrow-link" href="https://github.com/MuhammadShahzebMalik786">GitHub</a>
-      </div>
+        <div class="team-card-body">
+          <span class="team-card-role">Backend Systems &amp; AI Architecture</span>
+          <h3>Muhammad Shahzeb Malik</h3>
+          <p>Leads system architecture, agentic AI workflows, data extraction pipelines, and security-first CRM/fintech backends. BS in Artificial Intelligence &amp; open-source C++ contributor.</p>
+          <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">NestJS</span><span class="chip">LangGraph</span><span class="chip">Docker</span>
+          </div>
+          <div class="team-card-foot">
+            <span>View full profile &amp; systems</span>
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </a>
 
-      <div class="item">
-        <span class="label" style="margin-bottom:14px">Machine learning &amp; automation</span>
-        <h3>Syed Qaim Raza</h3>
-        <p style="margin-bottom:16px">Machine learning, exploratory data analysis and classification models, plus n8n workflow automation including OCR-based document processing and front-end delivery.</p>
-        <div class="meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-          <span class="chip">Python</span><span class="chip">Deep learning</span><span class="chip">n8n</span><span class="chip">OCR</span><span class="chip">JavaScript</span>
+      <a class="team-card" href="/team?member=qaim">
+        <div class="team-card-photo">
+          <img src="/assets/team-qaim.webp" alt="Syed Qaim Raza — Co-Founder &amp; CTO" loading="lazy" width="603" height="440">
+          <span class="team-card-badge">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Co-Founder &amp; CTO
+          </span>
         </div>
-        <a class="arrow-link" href="https://github.com/Qaim9980">GitHub</a>
-      </div>
+        <div class="team-card-body">
+          <span class="team-card-role">Machine Learning, OCR &amp; Automation</span>
+          <h3>Syed Qaim Raza</h3>
+          <p>Directs machine learning modeling, exploratory data analysis, OCR document extraction, n8n workflow orchestration, and responsive front-end engineering.</p>
+          <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+            <span class="chip">Python</span><span class="chip">Deep Learning</span><span class="chip">n8n</span><span class="chip">OCR</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="team-card-foot">
+            <span>View full profile &amp; systems</span>
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </a>
+    </div>
 
-      <div class="item">
-        <span class="label" style="margin-bottom:14px">Digital Marketing &amp; B2B Lead Gen</span>
-        <h3>Saqib Shabbir Bhatti</h3>
-        <p style="margin-bottom:16px">Digital marketing and B2B lead generation. Prospect qualification, cold outreach strategy, campaign execution and CRM enrichment to turn raw data into high-value sales conversations.</p>
-        <div class="meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-          <span class="chip">B2B Lead Gen</span><span class="chip">Digital Marketing</span><span class="chip">Cold Outreach</span><span class="chip">CRM Enrichment</span><span class="chip">Prospecting</span>
-        </div>
-        <a class="arrow-link" href="/lead-list-building">Lead list building</a>
-      </div>
+    <div style="margin-top:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:22px;border-top:1px solid var(--line)">
+      <p class="muted" style="margin:0;font-size:15px">Looking for our specialists across engineering, automation, and B2B growth?</p>
+      <a class="arrow-link" href="/about#team">Meet the full team on About</a>
     </div>
   </div>
 </section>
@@ -405,7 +454,7 @@
     <p class="lead">Send the brief today and you will have a fixed quote back within a few hours.</p>
     <div class="row">
       <a href="/contact" class="btn btn-lite">Start a project</a>
-      <a href="/pricing" class="btn" style="border-color:#3a3e45">See pricing</a>
+      <a href="/pricing" class="btn btn-secondary-dark">See pricing</a>
     </div>
   </div>
 </section>
@@ -449,47 +498,16 @@
     </div>
     <div class="ftools">
       <div class="ftools-head">
-        <h4>Free Browser Tools</h4>
-        <a href="/tools">Browse all 22 tools &rarr;</a>
+        <h4>Top Browser Tools</h4>
+        <a href="/tools">View more tools &rarr;</a>
       </div>
-      <div class="ftools-grid">
-        <div class="ftools-group image-group">
-          <h5>Image Tools</h5>
-          <div class="ftools-subgrid">
-            <div>
-              <a href="/image-compressor">Image compressor</a>
-              <a href="/image-resizer">Image resizer</a>
-              <a href="/image-converter">Image converter</a>
-              <a href="/image-to-pdf">Image to PDF</a>
-              <a href="/pdf-to-image">PDF to image</a>
-            </div>
-            <div>
-              <a href="/image-metadata-remover">Metadata remover</a>
-              <a href="/image-cropper">Image cropper</a>
-              <a href="/image-rotator">Rotate images</a>
-              <a href="/image-watermark">Image watermark</a>
-              <a href="/meme-generator">Meme generator</a>
-            </div>
-          </div>
-        </div>
-        <div class="ftools-group">
-          <h5>PDF Tools</h5>
-          <a href="/merge-pdf">Merge PDF</a>
-          <a href="/split-pdf">Split PDF</a>
-          <a href="/compress-pdf">Compress PDF</a>
-          <a href="/extract-text-from-pdf">PDF to text &amp; OCR</a>
-          <a href="/pdf-organizer">Organize PDF pages</a>
-          <a href="/watermark-pdf">Watermark PDF</a>
-          <a href="/pdf-page-numbers">Add page numbers</a>
-          <a href="/rotate-pdf">Rotate PDF</a>
-        </div>
-        <div class="ftools-group">
-          <h5>Developer &amp; Utilities</h5>
-          <a href="/qr-code-generator">QR code generator</a>
-          <a href="/json-formatter">JSON formatter</a>
-          <a href="/word-counter">Word counter</a>
-          <a href="/password-generator">Password generator</a>
-        </div>
+      <div class="ftools-compact">
+        <a class="ftools-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="ftools-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="ftools-pill" href="/image-compressor">Image Compressor</a>
+        <a class="ftools-pill" href="/extract-text-from-pdf">PDF to Text &amp; OCR</a>
+        <a class="ftools-pill" href="/json-formatter">JSON Formatter</a>
+        <a class="ftools-pill ftools-pill-more" href="/tools">View all 22 tools &rarr;</a>
       </div>
     </div>
     <div class="fbot">
@@ -500,6 +518,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script src="cmd-palette.js?v=2"></script>
+<script src="cmd-palette.js?v=3"></script>
 </body>
 </html>

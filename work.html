@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="theme.js?v=2"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -94,6 +94,11 @@
           <p style="margin-top:14px">Engineered with Flutter for high performance across iOS and Android, backed by real-time messaging, end-to-end data encryption, instant push notifications, and customizable profile visibility controls to safeguard user privacy.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Push Notifications</span><span class="chip">iOS &amp; Android</span></div>
           <div class="outcome"><b>Result:</b> an appealing, high-trust mobile experience with 100% privacy compliance and smooth cross-platform delivery.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter App</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Firebase Auth + RBAC</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Firestore Encrypted Store</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">FCM Real-Time Push</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-step verified biodata &amp; compatibility scoring engine</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Timed photo unblur permissions &amp; Wali/guardian chaperone mode</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>End-to-end encrypted real-time chat with strict profile visibility rules</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -112,6 +117,11 @@
           <p style="margin-top:14px">Designed with an accessible, modern design system, seamless offline caching, background status notifications, and an intuitive doctor/admin portal for managing appointments and patient records.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Stripe</span><span class="chip">WebRTC</span></div>
           <div class="outcome"><b>Result:</b> reduced booking friction with instant confirmation and seamless audio-video consultations.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter Patient/Doctor Apps</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">FastAPI Async Core</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">WebRTC Media + PostgreSQL</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Stripe Billing</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Real-time specialist slot locking to prevent double bookings</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>HD WebRTC audio/video rooms with digital prescription PDFs</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Offline-cached schedules &amp; automated appointment reminders</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -130,6 +140,11 @@
           <p style="margin-top:14px">Built with optimized WebSockets for low-latency rider location streams, automatic offline order caching, and smart kitchen ticket routing.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">Google Maps SDK</span><span class="chip">Node.js</span><span class="chip">Socket.IO</span><span class="chip">MongoDB</span><span class="chip">Stripe</span></div>
           <div class="outcome"><b>Result:</b> sub-second order dispatch and 60fps interactive map tracking on both iOS and Android.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Customer / Rider / Kitchen Apps</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Node.js + Socket.IO</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">MongoDB + Geospatial Index</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Stripe Wallet</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Sub-second order dispatch &amp; smart kitchen ticket routing</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>60fps live Google Maps GPS courier telemetry via WebSockets</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Offline order queue recovery &amp; multi-vendor menu modifiers</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -148,6 +163,11 @@
           <p style="margin-top:14px">Features interactive spending analytics with real-time charts, virtual card freezing, and banking-standard compliance checks.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">NestJS</span><span class="chip">PostgreSQL</span><span class="chip">Biometrics</span><span class="chip">AES-256</span><span class="chip">JWT</span></div>
           <div class="outcome"><b>Result:</b> instant settlement transfers with bank-grade biometric authentication and ACID transaction safety.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter Biometric Enclave</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">NestJS Ledger API</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">PostgreSQL ACID Vault</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">AES-256 + JWT</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Idempotent P2P transfers &amp; multi-currency atomic ledger</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Hardware Face ID / Fingerprint signing &amp; instant card freeze</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Automated round-up savings vaults with real-time spend analytics</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -166,6 +186,11 @@
           <p style="margin-top:14px">Offers 100% offline logging for gym basements, barcode grocery scanning, and gamified streak analytics with visual progress curves.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">HealthKit</span><span class="chip">Google Fit</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">FL Chart</span></div>
           <div class="outcome"><b>Result:</b> seamless offline-first workout logging and personalized progressive overload plans.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter Offline-First UI</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Local SQLite + HealthKit/Fit</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">FastAPI AI Planner</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Sync Worker</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>100% offline workout &amp; barcode macro logging with background sync</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Adaptive progressive overload routines generated from past sets</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Biometric heart-rate &amp; recovery sync via HealthKit &amp; Google Fit</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -184,6 +209,11 @@
           <p style="margin-top:14px">Designed for maximum mobile conversion with custom smooth transitions, stock drop push alerts, and personalized size recommendation algorithms.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">Shopify GraphQL</span><span class="chip">Algolia</span><span class="chip">Stripe</span><span class="chip">Apple Pay</span></div>
           <div class="outcome"><b>Result:</b> elevated brand experience with instant search and sub-30-second checkout flow.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter Editorial UI</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Shopify Storefront GraphQL</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Algolia Instant Search</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Stripe / Apple Pay</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Sub-100ms typo-tolerant catalog search &amp; interactive lookbooks</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>AI size recommendations &amp; stock-drop push notifications</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Frictionless 1-click Apple Pay / Google Pay checkout pipeline</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -201,6 +231,11 @@
           <p style="margin-top:14px">Includes on-site digital signature capture, photo proof-of-work documentation, automated travel time logging, and instant PDF invoice generation synced directly to central billing infrastructure.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">Offline Sync</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Signatures</span><span class="chip">iOS &amp; Android</span></div>
           <div class="outcome"><b>Result:</b> paperless field operations with 100% offline data integrity and sub-second dispatch sync.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter Technician App</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Offline Sync Queue</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">FastAPI Dispatch Core</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">PostgreSQL + PDF Engine</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Geofenced clock-in, route optimization &amp; offline job checklists</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>On-site digital signature capture &amp; timestamped photo proof</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Instant PDF invoice generation synced directly to central billing</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -218,6 +253,11 @@
           <p style="margin-top:14px">Features real-time progress circle telemetry, streak counter accountability mechanics, achievement badges, community leaderboards, and offline lesson downloads for uninterrupted study on the go.</p>
           <div class="meta"><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">Gamification</span><span class="chip">WebSockets</span><span class="chip">SM-2 Algorithm</span><span class="chip">iOS &amp; Android</span></div>
           <div class="outcome"><b>Result:</b> high-retention micro-learning experience with 60fps animations and seamless multi-device progress sync.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">Flutter Micro-Learning UI</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Supabase Realtime + Auth</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">SM-2 Spaced Repetition</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Offline Media Cache</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Adaptive SM-2 memory scheduling for high-retention quiz cards</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Live streak telemetry, leaderboards &amp; achievement badges</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Offline lesson downloads with seamless multi-device sync</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -232,6 +272,11 @@
           <p style="margin-top:14px">It runs unattended with cooldown logic between cycles, keeps every stage in reviewable CSV files rather than a black box, and falls back to a locally hosted model when cloud APIs are unavailable — so a rate limit or an outage doesn't halt the pipeline.</p>
           <div class="meta"><span class="chip">Python 3.10+</span><span class="chip">Ollama</span><span class="chip">SMTP</span><span class="chip">OpenRouter</span><span class="chip">Gemini</span></div>
           <div class="outcome"><b>Result:</b> the full cycle — discovery through to sent mail — running from a single command, with per-stage output you can audit.</div>
+          <div class="sys-design-box">
+            <div class="sys-design-title"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> System Design &amp; Features</div>
+            <div class="arch-flow"><span class="arch-node">LinkedIn / Maps Scraper</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">Website Contact Crawler</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">LLM Pitch Generator (Ollama Fallback)</span> <span class="arch-arrow">&rarr;</span> <span class="arch-node">SMTP + Dedup Ledger</span></div>
+            <ul class="feature-bullets"><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Automated multi-stage pipeline with CSV audit trail at every step</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Local Ollama model fallback prevents stalls during cloud API outages</span></li><li><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Built-in cooldown scheduler &amp; duplicate-contact suppression</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -399,47 +444,16 @@
     </div>
     <div class="ftools">
       <div class="ftools-head">
-        <h4>Free Browser Tools</h4>
-        <a href="/tools">Browse all 22 tools &rarr;</a>
+        <h4>Top Browser Tools</h4>
+        <a href="/tools">View more tools &rarr;</a>
       </div>
-      <div class="ftools-grid">
-        <div class="ftools-group image-group">
-          <h5>Image Tools</h5>
-          <div class="ftools-subgrid">
-            <div>
-              <a href="/image-compressor">Image compressor</a>
-              <a href="/image-resizer">Image resizer</a>
-              <a href="/image-converter">Image converter</a>
-              <a href="/image-to-pdf">Image to PDF</a>
-              <a href="/pdf-to-image">PDF to image</a>
-            </div>
-            <div>
-              <a href="/image-metadata-remover">Metadata remover</a>
-              <a href="/image-cropper">Image cropper</a>
-              <a href="/image-rotator">Rotate images</a>
-              <a href="/image-watermark">Image watermark</a>
-              <a href="/meme-generator">Meme generator</a>
-            </div>
-          </div>
-        </div>
-        <div class="ftools-group">
-          <h5>PDF Tools</h5>
-          <a href="/merge-pdf">Merge PDF</a>
-          <a href="/split-pdf">Split PDF</a>
-          <a href="/compress-pdf">Compress PDF</a>
-          <a href="/extract-text-from-pdf">PDF to text &amp; OCR</a>
-          <a href="/pdf-organizer">Organize PDF pages</a>
-          <a href="/watermark-pdf">Watermark PDF</a>
-          <a href="/pdf-page-numbers">Add page numbers</a>
-          <a href="/rotate-pdf">Rotate PDF</a>
-        </div>
-        <div class="ftools-group">
-          <h5>Developer &amp; Utilities</h5>
-          <a href="/qr-code-generator">QR code generator</a>
-          <a href="/json-formatter">JSON formatter</a>
-          <a href="/word-counter">Word counter</a>
-          <a href="/password-generator">Password generator</a>
-        </div>
+      <div class="ftools-compact">
+        <a class="ftools-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="ftools-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="ftools-pill" href="/image-compressor">Image Compressor</a>
+        <a class="ftools-pill" href="/extract-text-from-pdf">PDF to Text &amp; OCR</a>
+        <a class="ftools-pill" href="/json-formatter">JSON Formatter</a>
+        <a class="ftools-pill ftools-pill-more" href="/tools">View all 22 tools &rarr;</a>
       </div>
     </div>
     <div class="fbot">
@@ -450,6 +464,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script src="cmd-palette.js?v=2"></script>
+<script src="cmd-palette.js?v=3"></script>
 </body>
 </html>

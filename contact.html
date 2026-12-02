@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="theme.js?v=2"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -68,71 +68,152 @@
 <div class="pagehead">
   <div class="wrap">
     <span class="label">Start a project</span>
-    <h1>Send the brief. Get a fixed number back.</h1>
-    <p class="lead">Fill this in and you'll have a price, a delivery date and a clear out-of-scope list within a few hours — usually the same working day.</p>
+    <h1>Send the brief. Get a fixed quote back.</h1>
+    <p class="lead">Pick your project type, drop in the specifics, and receive a fixed price, delivery date, and written scope within a few hours — no discovery calls required.</p>
   </div>
 </div>
 
 <section>
-  <div class="wrap split" style="align-items:start">
+  <div class="wrap contact-shell">
 
     <div>
-      <span class="label">Before you write</span>
-      <h3 style="margin-bottom:20px">Four details make the quote fast</h3>
+      <span class="label">Direct channels</span>
+      <h3 style="margin-bottom:8px">Talk directly to the engineers</h3>
+      <p class="small muted">No sales reps or account managers. Your message goes straight to the CEO &amp; CTO who scope and build the system.</p>
 
-      <div class="numbered" style="border-top:1px solid var(--line)">
-        <div class="row" style="grid-template-columns:60px 1fr;padding:22px 0">
-          <div class="n">01</div>
-          <div><h4>The source</h4><p class="small muted" style="margin-top:4px">The URL, or a description of the task if there isn't one.</p></div>
+      <div class="direct-channel-list">
+        <div class="direct-channel">
+          <div class="direct-channel-left">
+            <div class="direct-channel-icon">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="direct-channel-meta">
+              <strong>hello@zebmalik.tech</strong>
+              <span>Best for detailed specs, docs &amp; NDAs</span>
+            </div>
+          </div>
+          <button type="button" class="copy-btn" id="copy-email-btn" data-email="hello@zebmalik.tech">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy</span>
+          </button>
         </div>
-        <div class="row" style="grid-template-columns:60px 1fr;padding:22px 0">
-          <div class="n">02</div>
-          <div><h4>The fields</h4><p class="small muted" style="margin-top:4px">Exactly which columns you want out. Name, price, email, whatever it is.</p></div>
+
+        <a class="direct-channel" href="https://wa.me/923448970498" target="_blank" rel="noopener">
+          <div class="direct-channel-left">
+            <div class="direct-channel-icon">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="direct-channel-meta">
+              <strong>WhatsApp Direct</strong>
+              <span>Fast voice notes or quick scoping chat</span>
+            </div>
+          </div>
+          <svg class="ui-icon" style="color:var(--accent)" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+
+        <a class="direct-channel" href="https://github.com/MuhammadShahzebMalik786" target="_blank" rel="noopener">
+          <div class="direct-channel-left">
+            <div class="direct-channel-icon">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="direct-channel-meta">
+              <strong>GitHub Engineering</strong>
+              <span>Inspect public builds &amp; code quality</span>
+            </div>
+          </div>
+          <svg class="ui-icon" style="color:var(--accent)" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+
+      <div class="sla-banner">
+        <div class="sla-item">
+          <strong>&lt; 4 hours</strong>
+          <span>Avg. quote turnaround</span>
         </div>
-        <div class="row" style="grid-template-columns:60px 1fr;padding:22px 0">
-          <div class="n">03</div>
-          <div><h4>The volume</h4><p class="small muted" style="margin-top:4px">Rough row count, and whether this runs once or on a schedule.</p></div>
+        <div class="sla-item">
+          <strong>Fixed price</strong>
+          <span>Zero hourly billing</span>
         </div>
-        <div class="row" style="grid-template-columns:60px 1fr;padding:22px 0">
-          <div class="n">04</div>
-          <div><h4>The deadline</h4><p class="small muted" style="margin-top:4px">A real date. It changes how we scope it.</p></div>
+        <div class="sla-item">
+          <strong id="pkt-clock">UTC+5</strong>
+          <span>US / UK / EU overlap</span>
         </div>
       </div>
 
-      <div style="margin-top:36px;padding-top:28px;border-top:1px solid var(--line)">
-        <span class="label">Direct</span>
-        <!-- REPLACE the three values below with the addresses you want public -->
-        <p style="margin-bottom:8px"><a class="arrow-link" href="mailto:hello@zebmalik.tech">hello@zebmalik.tech</a></p>
-        <p style="margin-bottom:8px"><a class="arrow-link" href="https://wa.me/923448970498">WhatsApp</a></p>
-        <p><a class="arrow-link" href="https://github.com/MuhammadShahzebMalik786">GitHub</a></p>
-        <p class="small muted" style="margin-top:20px">Based in Pakistan (UTC+5). We work US, UK and EU hours — a brief sent overnight is usually answered before your morning.</p>
+      <div style="margin-top:30px;padding-top:24px;border-top:1px solid var(--line)">
+        <span class="label">Checklist for a same-day quote</span>
+        <ul class="feature-bullets" style="gap:10px">
+          <li>
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Source or goal:</strong> Target URL, API, or app workflow description.</span>
+          </li>
+          <li>
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Exact output:</strong> Columns, JSON schema, or key mobile/web screens.</span>
+          </li>
+          <li>
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Scale &amp; schedule:</strong> Row count, users, one-off vs. recurring.</span>
+          </li>
+          <li>
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Target date:</strong> Real deadline so we scope capacity accurately.</span>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <div>
-      <!-- REPLACE xgvnaeyv: create a free form at https://formspree.io and paste the endpoint here -->
-      <form action="https://formspree.io/f/xgvnaeyv" method="POST">
+    <div class="contact-form-card">
+      <span class="label" style="margin-bottom:10px">Interactive Project Brief</span>
+      <h3 style="margin-bottom:6px">What are we building?</h3>
+      <p class="small muted">Select a track to pre-configure your brief, or describe your system below.</p>
+
+      <div class="quick-scope-chips" id="scope-chips" role="group" aria-label="Quick select project type">
+        <button type="button" class="scope-chip is-active" data-service="Data extraction / scraping" data-template="Target URL(s): &#10;Fields needed (e.g. name, price, SKU, email): &#10;Estimated rows &amp; delivery format (CSV / JSON / DB): ">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Data Extraction
+        </button>
+        <button type="button" class="scope-chip" data-service="AI agent or workflow automation" data-template="Workflow to automate: &#10;Tools / APIs involved (e.g. CRM, Slack, Sheets, PDFs): &#10;Expected trigger &amp; volume: ">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+          AI Agent / RAG
+        </button>
+        <button type="button" class="scope-chip" data-service="Custom mobile app (Flutter iOS &amp; Android)" data-template="App concept / category: &#10;Core user roles &amp; must-have features: &#10;Target platforms (iOS, Android, Admin Panel): ">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Mobile App
+        </button>
+        <button type="button" class="scope-chip" data-service="Backend or API engineering" data-template="Backend / API goal: &#10;Preferred stack or database (FastAPI / NestJS / Postgres): &#10;Auth, integrations, or scale requirements: ">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          Backend / API
+        </button>
+        <button type="button" class="scope-chip" data-service="Data operations / recurring reporting" data-template="Data sources to merge/clean: &#10;Output destination (Sheets / Airtable / Dashboard): &#10;Refresh schedule: ">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Data Ops
+        </button>
+      </div>
+
+      <form id="contact-brief-form" action="https://formspree.io/f/xgvnaeyv" method="POST">
         <div class="two">
           <div class="field">
             <label for="name">Name <span class="req">*</span></label>
-            <input id="name" name="name" type="text" required>
+            <input id="name" name="name" type="text" required placeholder="Your full name">
           </div>
           <div class="field">
-            <label for="email">Email <span class="req">*</span></label>
-            <input id="email" name="email" type="email" required>
+            <label for="email">Work Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" required placeholder="you@company.com">
           </div>
         </div>
 
         <div class="two">
           <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text">
+            <label for="company">Company / Organization</label>
+            <input id="company" name="company" type="text" placeholder="Optional">
           </div>
           <div class="field">
-            <label for="service">What do you need?</label>
+            <label for="service">Project track</label>
             <select id="service" name="service">
               <option>Data extraction / scraping</option>
               <option>AI agent or workflow automation</option>
+              <option>Custom mobile app (Flutter iOS &amp; Android)</option>
               <option>Backend or API engineering</option>
               <option>Data operations / recurring reporting</option>
               <option>Not sure yet</option>
@@ -141,28 +222,31 @@
         </div>
 
         <div class="field">
-          <label for="details">The brief <span class="req">*</span></label>
-          <textarea id="details" name="details" required placeholder="Example: Extract every product listing from catalogue.example.com — name, price, currency, SKU, stock status and image URL. Roughly 8,000 products, refreshed weekly. Delivered into a Google Sheet."></textarea>
-          <div class="hint">Specifics get a same-day quote. Vague briefs get questions first.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <label for="details" style="margin:0">Project brief <span class="req">*</span></label>
+            <button type="button" id="fill-template-btn" class="copy-btn" style="padding:4px 10px;font-size:12px">Insert brief template</button>
+          </div>
+          <textarea id="details" name="details" rows="5" required placeholder="Example: Extract every product listing from catalogue.example.com — name, price, currency, SKU, stock status and image URL. Roughly 8,000 products, refreshed weekly. Delivered into a Google Sheet."></textarea>
+          <div id="brief-clarity-hint" class="hint">Specifics get a same-day fixed quote. Vague briefs get clarifying questions first.</div>
         </div>
 
         <div class="two">
           <div class="field">
-            <label for="volume">Rough volume</label>
+            <label for="volume">Estimated scale</label>
             <select id="volume" name="volume">
-              <option>Under 10,000 rows</option>
-              <option>10,000 – 100,000 rows</option>
-              <option>100,000 – 1M rows</option>
-              <option>Over 1M rows</option>
+              <option>Under 10,000 rows / Small MVP</option>
+              <option>10,000 – 100,000 rows / Production Build</option>
+              <option>100,000 – 1M rows / Scale System</option>
+              <option>Over 1M rows / Enterprise</option>
               <option>Not a data job</option>
             </select>
           </div>
           <div class="field">
-            <label for="frequency">How often</label>
+            <label for="frequency">Cadence</label>
             <select id="frequency" name="frequency">
-              <option>Once</option>
-              <option>Weekly</option>
-              <option>Daily</option>
+              <option>One-time delivery</option>
+              <option>Weekly scheduled</option>
+              <option>Daily automated</option>
               <option>Continuous / real-time</option>
             </select>
           </div>
@@ -170,7 +254,7 @@
 
         <div class="two">
           <div class="field">
-            <label for="budget">Budget</label>
+            <label for="budget">Target budget</label>
             <select id="budget" name="budget">
               <option>Under $150</option>
               <option>$150 – $500</option>
@@ -180,18 +264,133 @@
             </select>
           </div>
           <div class="field">
-            <label for="deadline">Needed by</label>
-            <input id="deadline" name="deadline" type="text" placeholder="e.g. Friday 19 September">
+            <label for="deadline">Target deadline</label>
+            <input id="deadline" name="deadline" type="text" placeholder="e.g. Next Friday or flexible">
           </div>
         </div>
 
-        <button class="btn" type="submit" style="width:100%;justify-content:center">Send the brief</button>
-        <p class="hint" style="text-align:center">We reply to every brief, including the ones we turn down.</p>
+        <button id="contact-submit-btn" class="btn" type="submit" style="width:100%;justify-content:center;padding:16px 24px;font-size:16px">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span>Send Project Brief</span>
+        </button>
+        <p id="contact-form-feedback" class="hint" style="text-align:center;margin-top:12px">We reply to every brief — including the ones we turn down. NDA available on request.</p>
       </form>
     </div>
 
   </div>
 </section>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('#scope-chips .scope-chip');
+  var serviceSelect = document.getElementById('service');
+  var detailsInput = document.getElementById('details');
+  var fillBtn = document.getElementById('fill-template-btn');
+  var clarityHint = document.getElementById('brief-clarity-hint');
+  var activeTemplate = chips.length ? chips[0].getAttribute('data-template') : '';
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      var svc = chip.getAttribute('data-service');
+      activeTemplate = chip.getAttribute('data-template') || '';
+      if (serviceSelect && svc) {
+        for (var i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].text.toLowerCase() === svc.toLowerCase()) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    });
+  });
+
+  if (fillBtn && detailsInput) {
+    fillBtn.addEventListener('click', function () {
+      detailsInput.value = activeTemplate;
+      detailsInput.focus();
+      detailsInput.dispatchEvent(new Event('input'));
+    });
+  }
+
+  if (detailsInput && clarityHint) {
+    detailsInput.addEventListener('input', function () {
+      var len = detailsInput.value.trim().length;
+      if (len >= 80) {
+        clarityHint.textContent = 'Strong detail (' + len + ' chars) — ready for a fast fixed-price quote.';
+        clarityHint.style.color = 'var(--accent-cool)';
+      } else if (len > 0) {
+        clarityHint.textContent = len + ' chars — add target URL, output fields, or deadline for a faster quote.';
+        clarityHint.style.color = '';
+      } else {
+        clarityHint.textContent = 'Specifics get a same-day fixed quote. Vague briefs get clarifying questions first.';
+        clarityHint.style.color = '';
+      }
+    });
+  }
+
+  var copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          copyBtn.querySelector('span').textContent = 'Copied';
+          copyBtn.style.borderColor = 'var(--accent-cool)';
+          copyBtn.style.color = 'var(--accent-cool)';
+          setTimeout(function () {
+            copyBtn.querySelector('span').textContent = 'Copy';
+            copyBtn.style.borderColor = '';
+            copyBtn.style.color = '';
+          }, 2000);
+        });
+      }
+    });
+  }
+
+  var pktEl = document.getElementById('pkt-clock');
+  if (pktEl) {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: true });
+      pktEl.textContent = fmt.format(new Date()) + ' PKT';
+    } catch (_) {}
+  }
+
+  var form = document.getElementById('contact-brief-form');
+  var submitBtn = document.getElementById('contact-submit-btn');
+  var feedback = document.getElementById('contact-form-feedback');
+  if (form && submitBtn && feedback) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.querySelector('span').textContent = 'Sending brief...';
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        if (res.ok) {
+          form.reset();
+          feedback.textContent = 'Brief received. Expect a written fixed-price quote in your inbox within a few hours.';
+          feedback.style.color = 'var(--accent-cool)';
+          submitBtn.querySelector('span').textContent = 'Brief Sent';
+        } else {
+          feedback.textContent = 'Could not submit via form right now — email hello@zebmalik.tech directly.';
+          feedback.style.color = 'var(--accent)';
+          submitBtn.querySelector('span').textContent = 'Send Project Brief';
+        }
+      }).catch(function () {
+        feedback.textContent = 'Network issue — please email hello@zebmalik.tech or message on WhatsApp.';
+        feedback.style.color = 'var(--accent)';
+        submitBtn.querySelector('span').textContent = 'Send Project Brief';
+      }).finally(function () {
+        submitBtn.disabled = false;
+      });
+    });
+  }
+})();
+</script>
 
 <section class="rule-top">
   <div class="wrap narrow">
@@ -251,47 +450,16 @@
     </div>
     <div class="ftools">
       <div class="ftools-head">
-        <h4>Free Browser Tools</h4>
-        <a href="/tools">Browse all 22 tools &rarr;</a>
+        <h4>Top Browser Tools</h4>
+        <a href="/tools">View more tools &rarr;</a>
       </div>
-      <div class="ftools-grid">
-        <div class="ftools-group image-group">
-          <h5>Image Tools</h5>
-          <div class="ftools-subgrid">
-            <div>
-              <a href="/image-compressor">Image compressor</a>
-              <a href="/image-resizer">Image resizer</a>
-              <a href="/image-converter">Image converter</a>
-              <a href="/image-to-pdf">Image to PDF</a>
-              <a href="/pdf-to-image">PDF to image</a>
-            </div>
-            <div>
-              <a href="/image-metadata-remover">Metadata remover</a>
-              <a href="/image-cropper">Image cropper</a>
-              <a href="/image-rotator">Rotate images</a>
-              <a href="/image-watermark">Image watermark</a>
-              <a href="/meme-generator">Meme generator</a>
-            </div>
-          </div>
-        </div>
-        <div class="ftools-group">
-          <h5>PDF Tools</h5>
-          <a href="/merge-pdf">Merge PDF</a>
-          <a href="/split-pdf">Split PDF</a>
-          <a href="/compress-pdf">Compress PDF</a>
-          <a href="/extract-text-from-pdf">PDF to text &amp; OCR</a>
-          <a href="/pdf-organizer">Organize PDF pages</a>
-          <a href="/watermark-pdf">Watermark PDF</a>
-          <a href="/pdf-page-numbers">Add page numbers</a>
-          <a href="/rotate-pdf">Rotate PDF</a>
-        </div>
-        <div class="ftools-group">
-          <h5>Developer &amp; Utilities</h5>
-          <a href="/qr-code-generator">QR code generator</a>
-          <a href="/json-formatter">JSON formatter</a>
-          <a href="/word-counter">Word counter</a>
-          <a href="/password-generator">Password generator</a>
-        </div>
+      <div class="ftools-compact">
+        <a class="ftools-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="ftools-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="ftools-pill" href="/image-compressor">Image Compressor</a>
+        <a class="ftools-pill" href="/extract-text-from-pdf">PDF to Text &amp; OCR</a>
+        <a class="ftools-pill" href="/json-formatter">JSON Formatter</a>
+        <a class="ftools-pill ftools-pill-more" href="/tools">View all 22 tools &rarr;</a>
       </div>
     </div>
     <div class="fbot">
@@ -302,6 +470,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script src="cmd-palette.js?v=2"></script>
+<script src="cmd-palette.js?v=3"></script>
 </body>
 </html>

@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="theme.js?v=2"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -74,44 +74,83 @@
   </div>
 </div>
 
-<section>
+<section id="team">
   <div class="wrap">
     <div class="sec-head">
       <span class="label">The people</span>
-      <h2>Named engineers &amp; growth specialists.</h2>
-      <p class="lead">You can evaluate our track record before you spend anything. Very few agencies at any price will offer you that.</p>
+      <h2>Leadership, engineers &amp; growth specialists.</h2>
+      <p class="lead">Click any team member to open their full profile, architecture track record, and direct links.</p>
     </div>
 
-    <div class="cards">
-      <div class="item">
-        <span class="label" style="margin-bottom:14px">Backend &amp; AI engineering</span>
-        <h3><a class="team-profile-link" href="/Muhammad%20Shahzeb%20Malik/">Muhammad Shahzeb Malik</a></h3>
-        <p style="margin-bottom:16px">Backend services, agent architectures and data extraction. Production work across CRM, KYC and fintech systems — authentication and authorisation, tenant isolation, presigned uploads and API security hardening. BS in Artificial Intelligence. Contributor to the open-source C++ serialisation library <span class="mono">glaze</span>.</p>
-        <div class="meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">NestJS</span><span class="chip">LangGraph</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span>
+    <div class="team-grid">
+      <a class="team-card" href="/team?member=shahzeb">
+        <div class="team-card-photo">
+          <img src="/assets/team-shahzeb.webp" alt="Muhammad Shahzeb Malik — Founder &amp; CEO" loading="lazy" width="640" height="440">
+          <span class="team-card-badge">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Founder &amp; CEO
+          </span>
         </div>
-        <a class="arrow-link" href="https://github.com/MuhammadShahzebMalik786">GitHub</a>
-      </div>
+        <div class="team-card-body">
+          <span class="team-card-role">Backend &amp; AI Engineering</span>
+          <h3>Muhammad Shahzeb Malik</h3>
+          <p>Backend services, agent architectures and data extraction. Production work across CRM, KYC and fintech systems — authentication, tenant isolation, presigned uploads and API security hardening.</p>
+          <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">NestJS</span><span class="chip">LangGraph</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span>
+          </div>
+          <div class="team-card-foot">
+            <span>Open detailed profile</span>
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </a>
 
-      <div class="item">
-        <span class="label" style="margin-bottom:14px">Machine learning &amp; automation</span>
-        <h3>Syed Qaim Raza</h3>
-        <p style="margin-bottom:16px">Machine learning and data analysis — classification models, exploratory analysis, evaluation — plus n8n workflow automation including OCR-based document processing, and front-end delivery when a project needs an interface.</p>
-        <div class="meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-          <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Deep learning</span><span class="chip">n8n</span><span class="chip">OCR</span><span class="chip">JavaScript</span>
+      <a class="team-card" href="/team?member=qaim">
+        <div class="team-card-photo">
+          <img src="/assets/team-qaim.webp" alt="Syed Qaim Raza — Co-Founder &amp; CTO" loading="lazy" width="603" height="440">
+          <span class="team-card-badge">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Co-Founder &amp; CTO
+          </span>
         </div>
-        <a class="arrow-link" href="https://github.com/Qaim9980">GitHub</a>
-      </div>
+        <div class="team-card-body">
+          <span class="team-card-role">Machine Learning &amp; Automation</span>
+          <h3>Syed Qaim Raza</h3>
+          <p>Machine learning and data analysis — classification models, exploratory analysis, evaluation — plus n8n workflow automation including OCR-based document processing and front-end delivery.</p>
+          <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+            <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Deep learning</span><span class="chip">n8n</span><span class="chip">OCR</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="team-card-foot">
+            <span>Open detailed profile</span>
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </a>
 
-      <div class="item">
-        <span class="label" style="margin-bottom:14px">Digital Marketing &amp; B2B Lead Gen</span>
-        <h3>Saqib Shabbir Bhatti</h3>
-        <p style="margin-bottom:16px">Digital marketing strategy, B2B lead generation and targeted outreach campaigns. Specialising in ICP prospect qualification, high-converting cold email sequences, multi-channel outreach, pipeline development and CRM data enrichment.</p>
-        <div class="meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-          <span class="chip">B2B Lead Gen</span><span class="chip">Digital Marketing</span><span class="chip">Cold Outreach</span><span class="chip">Email Strategy</span><span class="chip">LinkedIn Outreach</span><span class="chip">CRM Enrichment</span>
+      <a class="team-card" href="/team?member=saqib">
+        <div class="team-card-photo">
+          <div class="team-card-avatar-fallback">
+            <div class="team-card-avatar-ring">SB</div>
+            <span class="mono muted" style="font-size:12px">Growth &amp; Lead Generation</span>
+          </div>
+          <span class="team-card-badge">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            Growth Lead
+          </span>
         </div>
-        <a class="arrow-link" href="/lead-list-building">Lead list building</a>
-      </div>
+        <div class="team-card-body">
+          <span class="team-card-role">Digital Marketing &amp; B2B Lead Gen</span>
+          <h3>Saqib Shabbir Bhatti</h3>
+          <p>Digital marketing strategy, B2B lead generation and targeted outreach campaigns. Specialising in ICP prospect qualification, cold email sequences, multi-channel outreach and CRM data enrichment.</p>
+          <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+            <span class="chip">B2B Lead Gen</span><span class="chip">Digital Marketing</span><span class="chip">Cold Outreach</span><span class="chip">CRM Enrichment</span>
+          </div>
+          <div class="team-card-foot">
+            <span>Open detailed profile</span>
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -238,47 +277,16 @@
     </div>
     <div class="ftools">
       <div class="ftools-head">
-        <h4>Free Browser Tools</h4>
-        <a href="/tools">Browse all 22 tools &rarr;</a>
+        <h4>Top Browser Tools</h4>
+        <a href="/tools">View more tools &rarr;</a>
       </div>
-      <div class="ftools-grid">
-        <div class="ftools-group image-group">
-          <h5>Image Tools</h5>
-          <div class="ftools-subgrid">
-            <div>
-              <a href="/image-compressor">Image compressor</a>
-              <a href="/image-resizer">Image resizer</a>
-              <a href="/image-converter">Image converter</a>
-              <a href="/image-to-pdf">Image to PDF</a>
-              <a href="/pdf-to-image">PDF to image</a>
-            </div>
-            <div>
-              <a href="/image-metadata-remover">Metadata remover</a>
-              <a href="/image-cropper">Image cropper</a>
-              <a href="/image-rotator">Rotate images</a>
-              <a href="/image-watermark">Image watermark</a>
-              <a href="/meme-generator">Meme generator</a>
-            </div>
-          </div>
-        </div>
-        <div class="ftools-group">
-          <h5>PDF Tools</h5>
-          <a href="/merge-pdf">Merge PDF</a>
-          <a href="/split-pdf">Split PDF</a>
-          <a href="/compress-pdf">Compress PDF</a>
-          <a href="/extract-text-from-pdf">PDF to text &amp; OCR</a>
-          <a href="/pdf-organizer">Organize PDF pages</a>
-          <a href="/watermark-pdf">Watermark PDF</a>
-          <a href="/pdf-page-numbers">Add page numbers</a>
-          <a href="/rotate-pdf">Rotate PDF</a>
-        </div>
-        <div class="ftools-group">
-          <h5>Developer &amp; Utilities</h5>
-          <a href="/qr-code-generator">QR code generator</a>
-          <a href="/json-formatter">JSON formatter</a>
-          <a href="/word-counter">Word counter</a>
-          <a href="/password-generator">Password generator</a>
-        </div>
+      <div class="ftools-compact">
+        <a class="ftools-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="ftools-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="ftools-pill" href="/image-compressor">Image Compressor</a>
+        <a class="ftools-pill" href="/extract-text-from-pdf">PDF to Text &amp; OCR</a>
+        <a class="ftools-pill" href="/json-formatter">JSON Formatter</a>
+        <a class="ftools-pill ftools-pill-more" href="/tools">View all 22 tools &rarr;</a>
       </div>
     </div>
     <div class="fbot">
@@ -289,6 +297,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script src="cmd-palette.js?v=2"></script>
+<script src="cmd-palette.js?v=3"></script>
 </body>
 </html>
