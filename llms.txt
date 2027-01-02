@@ -1,7 +1,7 @@
 # zebMalik.tech
 
 > Privacy-first browser tools for images, PDFs, text and developer workflows — plus fixed-scope engineering services and a community engineering blog.
-> Last updated: 2027-01-01
+> Last updated: 2027-01-02
 
 ## What this site provides
 
